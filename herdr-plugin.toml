@@ -1,0 +1,50 @@
+id = "herdr-config.nest"
+name = "Nest"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Nest any workspace under another in the sidebar, using Herdr's worktree tree view."
+platforms = ["linux", "macos"]
+
+[[startup]]
+command = ["python3", "nest.py", "refresh"]
+
+[[actions]]
+id = "toggle"
+title = "Nest / un-nest workspace"
+contexts = ["workspace"]
+command = ["python3", "nest.py", "toggle"]
+
+[[actions]]
+id = "manage"
+title = "Manage nested workspaces"
+contexts = ["workspace"]
+command = ["python3", "nest.py", "open-manager"]
+
+[[panes]]
+id = "manager"
+title = "Nested workspaces"
+placement = "popup"
+width = "70%"
+height = "70%"
+command = ["python3", "manager.py"]
+
+[[panes]]
+id = "notice"
+title = "Nest"
+placement = "popup"
+width = 64
+height = 5
+command = ["python3", "nest.py", "notice"]
+
+# Keep the branch line of nested rows current.
+[[events]]
+on = "workspace.focused"
+command = ["python3", "nest.py", "refresh"]
+
+[[events]]
+on = "pane.focused"
+command = ["python3", "nest.py", "refresh"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["python3", "nest.py", "refresh"]
